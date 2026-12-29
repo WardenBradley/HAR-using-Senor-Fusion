@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Human Detection Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+    <h1>Smart Human Detection</h1>
+
+    <p class="subtitle">
+        Camera-Free Multi-Sensor Monitoring
+    </p>
+
+
+    <div class="dashboard">
+
+
+        <!-- ============================= -->
+        <!-- HUMAN PRESENCE -->
+        <!-- ============================= -->
+
+        <div class="card presence-card">
+
+            <h2>Human Presence</h2>
+
+            <p id="presence">
+                Connecting...
+            </p>
+
+            <p class="small-text">
+                Radar Target:
+                <span id="targets">--</span>
+            </p>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- MMWAVE RADAR -->
+        <!-- ============================= -->
+
+        <div class="card">
+
+            <h2>mmWave Radar</h2>
+
+            <p>
+                Distance:
+                <strong>
+                    <span id="distance">--</span>
+                </strong>
+                m
+            </p>
+
+            <p>
+                Speed:
+                <strong>
+                    <span id="speed">--</span>
+                </strong>
+                m/s
+            </p>
+
+            <p>
+                Targets:
+                <strong>
+                    <span id="radarTargets">--</span>
+                </strong>
+            </p>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- ACOUSTIC SENSOR -->
+        <!-- ============================= -->
+
+        <div class="card">
+
+            <h2>Acoustic Sensor</h2>
+
+            <p>
+                Mic RMS:
+                <strong>
+                    <span id="mic">--</span>
+                </strong>
+            </p>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- TEMPERATURE -->
+        <!-- ============================= -->
+
+        <div class="card">
+
+            <h2>Temperature</h2>
+
+            <p class="large-value">
+
+                <span id="temperature">
+                    --
+                </span>
+
+                °C
+
+            </p>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- HUMIDITY -->
+        <!-- ============================= -->
+
+        <div class="card">
+
+            <h2>Humidity</h2>
+
+            <p class="large-value">
+
+                <span id="humidity">
+                    --
+                </span>
+
+                %
+
+            </p>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- CONNECTION STATUS -->
+        <!-- ============================= -->
+
+        <div class="card connection-card">
+
+            <h2>System Status</h2>
+
+            <p id="connection">
+                Connecting to ESP32...
+            </p>
+
+            <p class="small-text">
+
+                Updates every 500 ms
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

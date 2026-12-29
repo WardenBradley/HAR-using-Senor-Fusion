@@ -1,0 +1,196 @@
+/* =====================================================
+   PAGE
+   ===================================================== */
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background: #f2f5f9;
+
+    text-align: center;
+
+    padding: 30px;
+
+    margin: 0;
+
+}
+
+
+/* =====================================================
+   TITLE
+   ===================================================== */
+
+h1 {
+
+    color: #1d3557;
+
+    margin-bottom: 5px;
+
+}
+
+
+.subtitle {
+
+    color: #666;
+
+    margin-bottom: 30px;
+
+}
+
+
+/* =====================================================
+   DASHBOARD
+   ===================================================== */
+
+.dashboard {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: stretch;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    max-width: 1000px;
+
+    margin: auto;
+
+}
+
+
+/* =====================================================
+   CARD
+   ===================================================== */
+
+.card {
+
+    background: white;
+
+    padding: 25px;
+
+    width: 250px;
+
+    min-height: 150px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 10px
+        rgba(0, 0, 0, 0.1);
+
+    box-sizing: border-box;
+
+}
+
+
+/* =====================================================
+   CARD HEADINGS
+   ===================================================== */
+
+.card h2 {
+
+    color: #1d3557;
+
+    margin-top: 0;
+
+}
+
+
+/* =====================================================
+   NORMAL VALUES
+   ===================================================== */
+
+.card p {
+
+    font-size: 20px;
+
+    margin: 15px 0;
+
+}
+
+
+.card strong {
+
+    color: #1d3557;
+
+}
+
+
+/* =====================================================
+   LARGE VALUES
+   ===================================================== */
+
+.large-value {
+
+    font-size: 32px !important;
+
+    font-weight: bold;
+
+    color: #1d3557;
+
+}
+
+
+/* =====================================================
+   HUMAN DETECTION
+   ===================================================== */
+
+.detected {
+
+    color: green;
+
+    font-size: 25px !important;
+
+    font-weight: bold;
+
+}
+
+
+.not-detected {
+
+    color: red;
+
+    font-size: 25px !important;
+
+    font-weight: bold;
+
+}
+
+
+/* =====================================================
+   CONNECTION STATUS
+   ===================================================== */
+
+.connected {
+
+    color: green;
+
+    font-weight: bold;
+
+}
+
+
+.disconnected {
+
+    color: red;
+
+    font-weight: bold;
+
+}
+
+
+/* =====================================================
+   SMALL TEXT
+   ===================================================== */
+
+.small-text {
+
+    font-size: 14px !important;
+
+    color: #777;
+
+}

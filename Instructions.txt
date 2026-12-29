@@ -1,0 +1,162 @@
+I have created the first improved version of your human activity recognition pipeline, `har_pipeline_v2.py`, while keeping your original Python file unchanged.
+
+har_pipeline_v2.py
+
+Improved sensor fusion and ML evaluation pipelinePython source file · 3.8 KB
+
+Download improved Python file
+
+### 1\. What I have improved
+
+| Feature                          | Original | Improved V2 |
+| -------------------------------- | -------- | ----------- |
+| Data augmentation                | No       | Yes         |
+| LLTF CSI                         | Yes      | Yes         |
+| HT-LTF CSI                       | Yes      | Yes         |
+| Combined LLTF + HT-LTF           | No       | Yes         |
+| Random Forest                    | Yes      | Yes         |
+| Extra Trees                      | No       | Yes         |
+| SVM                              | No       | Yes         |
+| Configurable window size         | No       | Yes         |
+| Configurable overlap             | No       | Yes         |
+| Session-wise validation          | Yes      | Yes         |
+| Subject-wise validation          | Yes      | Yes         |
+| Automatic model comparison       | No       | Yes         |
+| CSV and JSON evaluation reports  | No       | Yes         |
+| Training/test leakage prevention | Yes      | Preserved   |
+
+### 2\. How to use the improved file
+
+### Step 1 — Download and place the file
+
+Place the downloaded file inside your existing `backend` folder.
+
+Your folder structure should look like this:
+
+```text
+backend/
+├── har_pipeline.py
+├── har_pipeline_v2.py     ← New file
+├── data/
+└── sessions/
+    ├── 20261203_020738_walking_Jones1/
+    ├── 20261203_021148_walking_Jones2/
+    └── ... remaining sessions
+```
+
+Do not delete your original `har_pipeline.py`. The improved version imports its existing feature extraction functions.
+
+### Step 2 — Open the terminal
+
+Navigate to your backend folder:
+
+```bash
+cd backend
+```
+
+### Step 3 — Install the required libraries
+
+```bash
+pip install numpy scikit-learn threadpoolctl
+```
+
+### Step 4 — Run the improved pipeline
+
+```bash
+python har_pipeline_v2.py
+```
+
+By default, it will use:
+
+* Your existing 10 recording sessions.
+
+* Two-second windows.
+
+* 50% window overlap.
+
+* Threefold training data augmentation.
+
+* Three machine learning algorithms.
+
+* Session-wise cross-validation.
+
+You do not need to connect your ESP32 boards for this process.
+
+### 3\. Experiment with different configurations
+
+Run these commands individually, not simultaneously.
+
+| Experiment           | Command                                                            |
+| -------------------- | ------------------------------------------------------------------ |
+| Default augmentation | python har_pipeline_v2.py                                          |
+| Without augmentation | python har_pipeline_v2.py --factor 1 --out results_no_aug          |
+| 5× augmentation      | python har_pipeline_v2.py --factor 5 --out results_aug5            |
+| Subject-wise testing | python har_pipeline_v2.py --group-by subject --out results_subject |
+
+To experiment with longer windows, which might help differentiate walking and running:
+
+```bash
+python har_pipeline_v2.py --window 3 --hop 1 --out results_3sec
+```
+
+### 4\. What happens to your dataset?
+
+Original real-world dataset
+
+### 1,236 windows
+
+Augmentation factor
+
+3×
+
+Illustrative training sample expansion\*
+
+### 3,708 windows
+
+Original
+
+Augmented
+
+\*Actual training sample counts are smaller because each held-out session is excluded from augmentation.
+
+The augmentation happens automatically in memory using controlled feature-space noise. Your original JSONL recordings remain untouched.
+
+### 5\. Where will the results be saved?
+
+After the program finishes, it creates:
+
+```text
+results_v2/
+├── comparison.csv
+└── report.json
+```
+
+These contain accuracy, macro F1 scores, model comparisons and confusion matrices.
+
+### 6\. Current development and testing status
+
+Inspect original Python pipeline
+
+Verify existing dataset
+
+Implement data augmentation
+
+Implement combined CSI blocks
+
+Implement multiple classifiers
+
+Python syntax validation
+
+Complete experimental evaluation
+
+Verify improved accuracy
+
+Export deployment-ready model
+
+Dashboard integration
+
+I tested the new script on your actual dataset. It successfully completed the first two cross-validation folds, but the execution environment timed out before the entire evaluation finished.
+
+Therefore, I cannot yet claim an improvement over your previous 92.3% accuracy. I have also chosen conservative feature-space augmentation rather than generating artificial raw CSI recordings, to reduce the risk of introducing unrealistic sensor data.
+
+For now, download the file and run the default command. Once the evaluation finishes, send me the terminal output or the generated `comparison.csv` and `report.json`. We can then identify the best-performing model and optimize it further without spending hours collecting physical data.
