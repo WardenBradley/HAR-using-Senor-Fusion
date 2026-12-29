@@ -1,1 +1,0 @@
-# HAR-using-Senor-Fusion
